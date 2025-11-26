@@ -1,22 +1,62 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="Bendea_Darius_Lab7.ListPage"
-             Title="ListPage">
-    <StackLayout Margin="20">
-        <Editor Placeholder="Enter the description of the shopping list" 
-                Text="{Binding Description}" 
-                HeightRequest="100" />
-        <Grid>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <Button Text="Save" 
-                    Clicked="OnSaveButtonClicked" />
-            <Button Grid.Column="1" 
-                    Text="Delete" 
-                    Clicked="OnDeleteButtonClicked"/>
-        </Grid>
-    </StackLayout>
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:Bendea_Darius_Lab7"
+    x:Class="Bendea_Darius_Lab7.ListPage"
+    Title="ListPage">
+
+    <ScrollView>
+        <StackLayout Margin="20">
+
+            
+            <Editor Placeholder="Enter the description of the shopping list"
+                    Text="{Binding Description}"
+                    HeightRequest="50">
+                <Editor.Behaviors>
+                    <local:ValidationBehaviour />
+                </Editor.Behaviors>
+            </Editor>
+
+           
+            <Grid ColumnSpacing="10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Button Text="Save"
+                        Clicked="OnSaveButtonClicked" />
+
+                <Button Grid.Column="1"
+                        Text="Delete"
+                        Clicked="OnDeleteButtonClicked" />
+            </Grid>
+
+
+            <ListView x:Name="listView" Margin="20" HeightRequest="200">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <Grid Padding="10" BackgroundColor="White">
+                                <Label Text="{Binding Description}" 
+                           FontSize="16"
+                           VerticalOptions="Center"/>
+                            </Grid>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+            <Button Text="Delete Item"
+        MaximumWidthRequest="300"
+        Clicked="OnDeleteItemButtonClicked"/>
+
+
+
+            <Button 
+                Text="Add/Choose Item to buy" 
+                MaximumWidthRequest="300"
+                Clicked="OnChooseButtonClicked"/>
+        </StackLayout>
+    </ScrollView>
 </ContentPage>

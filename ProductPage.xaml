@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Bendea_Darius_Lab7.ProductPage"
+             Title="Alege Produse">
+
+    <ContentPage.Content>
+        <StackLayout Margin="20">
+            
+            <StackLayout>
+                <Label Text="Adaugă produs nou:" FontAttributes="Bold"/>
+                <Editor Placeholder="Introdu numele produsului" 
+                        Text="{Binding Description}"
+                        HeightRequest="50" />
+                <Grid ColumnSpacing="10" Margin="0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Button Text="Salvează Produs" 
+                            Clicked="OnSaveButtonClicked" />
+                    <Button Grid.Column="1"
+                            Text="Șterge Produs" 
+                            Clicked="OnDeleteButtonClicked"/>
+                </Grid>
+            </StackLayout>
+
+            
+            <BoxView HeightRequest="1" Color="LightGray" Margin="0,20"/>
+
+            
+            <Label Text="Produse predefinite:" FontAttributes="Bold"/>
+            <ListView x:Name="listView" 
+                     VerticalOptions="FillAndExpand"
+                      Margin="0,10">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <Grid Padding="10" ColumnSpacing="10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <Label Grid.Column="0" 
+                                       Text="{Binding Description}" 
+                                       VerticalOptions="Center"
+                                       FontSize="16"/>
+
+                                <Button Grid.Column="1" 
+                                        Text="Adaugă în Listă" 
+                                        Clicked="OnAddToShopListClicked"
+                                        BackgroundColor="Green"
+                                        TextColor="White"
+                                        Padding="10,5"/>
+                            </Grid>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            <Button Text="Înapoi la Listă" 
+                    Clicked="OnBackButtonClicked"
+                    BackgroundColor="Gray"/>
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>
