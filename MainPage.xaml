@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Bendea_Darius_Lab7.MainPage"
+             Title="Home">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30,10" Spacing="20">
+
+           
+            <Image
+                Source="imagine.png"
+                HeightRequest="200"
+                Aspect="AspectFit"
+                SemanticProperties.Description="Imaginea mea personală" />
+
+            
+            <Label
+                Text="Salut, sunt Darius!"
+                FontSize="32"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"
+                SemanticProperties.HeadingLevel="Level1" />
+
+           
+            <Label
+                Text="Îmi place să învăț .NET MAUI și să creez aplicații multi-platformă."
+                FontSize="20"
+                HorizontalOptions="Center"
+                SemanticProperties.HeadingLevel="Level2"
+                SemanticProperties.Description="Text personal despre mine" />
+
+            
+            <Button
+                x:Name="CounterBtn"
+                Text="Apasă-mă!"
+                SemanticProperties.Hint="Numără câte apăsări fac"
+                Clicked="OnCounterClicked"
+                HorizontalOptions="Fill" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
