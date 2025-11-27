@@ -1,7 +1,7 @@
 ﻿using SQLite;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using SQLiteNetExtensions.Extensions; 
+using SQLiteNetExtensions.Extensions;
 using Bendea_Darius_Lab7.Models;
 
 namespace Bendea_Darius_Lab7.Data
@@ -16,6 +16,31 @@ namespace Bendea_Darius_Lab7.Data
             _database.CreateTableAsync<ShopList>().Wait();
             _database.CreateTableAsync<Product>().Wait();
             _database.CreateTableAsync<ListProduct>().Wait();
+            _database.CreateTableAsync<Shop>().Wait();
+        }
+
+        
+        public Task<int> DeleteShopAsync(Shop shop)
+        {
+            return _database.DeleteAsync(shop);
+        }
+
+        
+        public Task<List<Shop>> GetShopsAsync()
+        {
+            return _database.Table<Shop>().ToListAsync();
+        }
+
+        public Task<int> SaveShopAsync(Shop shop)
+        {
+            if (shop.ID != 0)
+            {
+                return _database.UpdateAsync(shop);
+            }
+            else
+            {
+                return _database.InsertAsync(shop);
+            }
         }
 
         
@@ -37,7 +62,7 @@ namespace Bendea_Darius_Lab7.Data
             return _database.Table<ShopList>().ToListAsync();
         }
 
-        
+       
         public Task<int> SaveProductAsync(Product product)
         {
             if (product.ID != 0)
@@ -70,7 +95,6 @@ namespace Bendea_Darius_Lab7.Data
             return _database.DeleteAsync(listp);
         }
 
-        
         public Task<List<Product>> GetListProductsAsync(int shopListID)
         {
             return _database.QueryAsync<Product>(
@@ -80,20 +104,20 @@ namespace Bendea_Darius_Lab7.Data
                 shopListID);
         }
 
-        
         public Task<List<ListProduct>> GetListProductLinksAsync(int shopListID)
         {
             return _database.Table<ListProduct>()
                             .Where(lp => lp.ShopListID == shopListID)
                             .ToListAsync();
         }
+
         public async Task<ListProduct> GetListProductAsync(int shopListId, int productId)
         {
             return await _database.Table<ListProduct>()
                                  .Where(lp => lp.ShopListID == shopListId && lp.ProductID == productId)
                                  .FirstOrDefaultAsync();
         }
-        
+
         public async Task<bool> ProductExistsInListAsync(int shopListId, int productId)
         {
             var existing = await _database.Table<ListProduct>()
@@ -102,7 +126,6 @@ namespace Bendea_Darius_Lab7.Data
             return existing != null;
         }
 
-       
         public async Task<List<Product>> GetAllProductsWithStatusAsync(int shopListId)
         {
             var allProducts = await GetProductsAsync();
